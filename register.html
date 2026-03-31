@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEJAJAR — Register</title>
+  <meta name="description" content="Register as a Sejajar Partner (Driver) or Passenger. Human verification required.">
+  <link rel="icon" href="assets/sejajar-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/sejajar-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f0;
+      --off-white: #e8e8e3;
+      --accent: #d4ff00;
+      --red: #ff3b30;
+      --gray: #888;
+      --dark-gray: #1a1a1a;
+      --border: #2a2a2a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      line-height: 1;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-back {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover {
+      color: var(--accent);
+    }
+
+    .nav-back svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .logo:focus-visible,
+    .nav-back:focus-visible,
+    .role-tab:focus-visible,
+    .form-input:focus-visible,
+    .form-select:focus-visible,
+    .form-file-label:focus-within,
+    .submit-btn:focus-visible,
+    .success-message .back-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ─── PAGE ─── */
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 7rem 2rem 4rem;
+    }
+
+    .page-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .page-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .page h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .page h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .page-intro {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 540px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    /* ─── ROLE TABS ─── */
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 1px;
+    }
+
+    .role-tab {
+      border: 0;
+      background: var(--dark-gray);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      transition: background 0.3s, color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      user-select: none;
+    }
+
+    .role-tab svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .role-tab:hover {
+      background: var(--black);
+      color: var(--off-white);
+    }
+
+    .role-tab.active {
+      background: var(--black);
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .form-error {
+      min-height: 1.2rem;
+      margin-top: 1rem;
+      color: var(--red);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* ─── FORM ─── */
+    .form-container {
+      border: 1px solid var(--border);
+      border-top: none;
+      background: var(--black);
+      padding: 2.5rem 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 2.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--off-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-label .required {
+      color: var(--red);
+      margin-left: 0.25rem;
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-top: 0.35rem;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--dark-gray);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input::placeholder {
+      color: #555;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--accent);
+    }
+
+    .form-select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-file-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .form-file-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      background: var(--dark-gray);
+      border: 1px dashed var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .form-file-label:hover {
+      border-color: var(--accent);
+    }
+
+    .form-file-label svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .form-file-label .file-name {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .form-file-input {
+      position: absolute;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    /* ─── VEHICLE FIELDS (Partner only) ─── */
+    .vehicle-fields {
+      display: none;
+    }
+
+    .vehicle-fields.visible {
+      display: block;
+    }
+
+    .vehicle-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0 1.75rem;
+    }
+
+    .vehicle-section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .vehicle-section-label::before {
+      content: '';
+      width: 16px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* ─── SUBMIT ─── */
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      background: var(--accent);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1.1rem 2rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 255, 0, 0.25);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .submit-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ─── SUCCESS STATE ─── */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .success-message.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      color: var(--accent);
+    }
+
+    .success-message h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .success-message h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .success-message p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      max-width: 440px;
+      margin: 0 auto 0.75rem;
+      line-height: 1.7;
+    }
+
+    .success-message .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+
+    .success-message .back-link:hover {
+      gap: 0.75rem;
+    }
+
+    .success-message .back-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .footer-left {
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-right {
+      font-size: 0.7rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.25rem;
+      }
+
+      .page {
+        padding: 6rem 1.25rem 3rem;
+      }
+
+      .form-container {
+        padding: 2rem 1.25rem;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="assets/sejajar-logo.svg" alt="" class="logo-mark" aria-hidden="true">
+      <span class="logo-text">SEJA<span>JAR</span></span>
+    </a>
+    <a href="index.html" class="nav-back">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>
+      Back
+    </a>
+  </nav>
+
+  <main class="page">
+    <div class="page-label">Join the Movement</div>
+    <h1 class="fade-in">Register for <em>Sejajar</em></h1>
+    <p class="page-intro fade-in">
+      Choose your role. Submit your information. The Admin will schedule
+      your WhatsApp Video Call for face-to-face verification.
+    </p>
+
+    <!-- ROLE TABS -->
+    <div class="role-tabs fade-in" id="roleTabs" role="group" aria-label="Registration role">
+      <button type="button" class="role-tab active" data-role="partner" aria-pressed="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+        Partner (Driver)
+      </button>
+      <button type="button" class="role-tab" data-role="passenger" aria-pressed="false">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+        Passenger
+      </button>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <div class="form-container fade-in" id="formContainer">
+      <form id="registerForm" novalidate>
+
+        <!-- COMMON FIELDS -->
+        <div class="form-group">
+          <label class="form-label" for="fullName">
+            Full Name <span class="required">*</span>
+          </label>
+          <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Your full legal name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="whatsapp">
+            WhatsApp Number <span class="required">*</span>
+          </label>
+          <input type="tel" id="whatsapp" name="whatsapp" class="form-input" placeholder="e.g. 08123456789" required>
+          <span class="form-hint">The Admin will contact you on this number for verification.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            Photo <span class="required">*</span>
+          </label>
+          <div class="form-file-wrapper">
+            <label class="form-file-label" id="photoLabel">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" /></svg>
+              <span id="photoText">Upload a clear photo of yourself</span>
+            </label>
+            <input type="file" id="photo" name="photo" class="form-file-input" accept="image/*" required>
+          </div>
+          <span class="form-hint">Clear face photo. This will be used for identity verification.</span>
+        </div>
+
+        <!-- VEHICLE FIELDS (Partner only) -->
+        <div class="vehicle-fields" id="vehicleFields">
+          <hr class="vehicle-divider">
+          <div class="vehicle-section-label">Vehicle Information</div>
+
+          <div class="form-group">
+            <label class="form-label" for="vehicleReg">
+              Vehicle Registration Number <span class="required">*</span>
+            </label>
+            <input type="text" id="vehicleReg" name="vehicleReg" class="form-input" placeholder="e.g. B 1234 XYZ">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="carBrand">
+              Car Brand &amp; Model <span class="required">*</span>
+            </label>
+            <input type="text" id="carBrand" name="carBrand" class="form-input" placeholder="e.g. Toyota Avanza, Honda Brio">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="maxCapacity">
+              Maximum Passenger Capacity <span class="required">*</span>
+            </label>
+            <select id="maxCapacity" name="maxCapacity" class="form-select">
+              <option value="" disabled selected>Select capacity</option>
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+              <option value="6">6 Passengers</option>
+              <option value="7">7+ Passengers</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="hidden" id="role" name="role" value="partner">
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+          <span id="submitText">Register as Partner</span>
+        </button>
+
+        <p class="form-note">
+          After registration, the Admin will contact you via WhatsApp<br>
+          to schedule your verification video call.
+        </p>
+        <p class="form-error" id="formError" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="success-message" id="successMessage">
+      <div class="success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+      </div>
+      <h2>Registration <em>Submitted</em></h2>
+      <p>
+        Your information has been received. The Admin will contact you
+        on WhatsApp to schedule your face-to-face verification call.
+      </p>
+      <p>
+        Keep your phone close. We move fast.
+      </p>
+      <a href="index.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>
+        Back to Home
+      </a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      &copy; 2026 SEJAJAR
+    </div>
+    <div class="footer-right">
+      Built by the community. For the community.
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Fade-in observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+      // Elements
+      const tabs = document.querySelectorAll('.role-tab');
+      const vehicleFields = document.getElementById('vehicleFields');
+      const roleInput = document.getElementById('role');
+      const submitText = document.getElementById('submitText');
+      const form = document.getElementById('registerForm');
+      const formContainer = document.getElementById('formContainer');
+      const successMessage = document.getElementById('successMessage');
+      const photoInput = document.getElementById('photo');
+      const photoText = document.getElementById('photoText');
+      const photoLabel = document.getElementById('photoLabel');
+      const formError = document.getElementById('formError');
+      const fullNameInput = document.getElementById('fullName');
+      const whatsappInput = document.getElementById('whatsapp');
+      const vehicleRegInput = document.getElementById('vehicleReg');
+      const carBrandInput = document.getElementById('carBrand');
+      const maxCapacityInput = document.getElementById('maxCapacity');
+
+      const setRole = (role) => {
+        tabs.forEach((tab) => {
+          const isActive = tab.dataset.role === role;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-pressed', String(isActive));
+        });
+
+        roleInput.value = role;
+
+        if (role === 'partner') {
+          vehicleFields.classList.add('visible');
+          submitText.textContent = 'Register as Partner';
+        } else {
+          vehicleFields.classList.remove('visible');
+          submitText.textContent = 'Register as Passenger';
+        }
+
+        formError.textContent = '';
+      };
+
+      // Pre-select role from URL hash
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'passenger') {
+        setRole('passenger');
+      }
+
+      // Tab switching
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          setRole(tab.dataset.role);
+        });
+      });
+
+      // Partner tab: show vehicle fields by default
+      if (roleInput.value === 'partner') {
+        setRole('partner');
+      }
+
+      // Photo file name display
+      photoInput.addEventListener('change', () => {
+        if (photoInput.files.length > 0) {
+          photoText.textContent = photoInput.files[0].name;
+          photoText.classList.add('file-name');
+        } else {
+          photoText.textContent = 'Upload a clear photo of yourself';
+          photoText.classList.remove('file-name');
+        }
+      });
+
+      const clearError = () => {
+        formError.textContent = '';
+      };
+
+      [fullNameInput, whatsappInput, photoInput, vehicleRegInput, carBrandInput, maxCapacityInput].forEach((field) => {
+        if (field) {
+          field.addEventListener('input', clearError);
+          field.addEventListener('change', clearError);
+        }
+      });
+
+      // Form submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const role = roleInput.value;
+        const fullName = fullNameInput.value.trim();
+        const whatsapp = whatsappInput.value.trim();
+        const photo = photoInput.files.length > 0;
+
+        if (!fullName || !whatsapp || !photo) {
+          formError.textContent = 'Please complete your name, WhatsApp number, and photo before submitting.';
+          return;
+        }
+
+        if (role === 'partner') {
+          const vehicleReg = vehicleRegInput.value.trim();
+          const carBrand = carBrandInput.value.trim();
+          const maxCapacity = maxCapacityInput.value;
+          if (!vehicleReg || !carBrand || !maxCapacity) {
+            formError.textContent = 'Partner registrations also need vehicle details.';
+            return;
+          }
+        }
+
+        // Show success (replace with actual backend logic)
+        formContainer.style.display = 'none';
+        document.querySelector('.role-tabs').style.display = 'none';
+        successMessage.classList.add('visible');
+
+        // Scroll to success message
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  </script>
+
+</body>
+</html>

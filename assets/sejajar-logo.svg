@@ -1,0 +1,39 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sejajar logo mark">
+  <defs>
+    <linearGradient id="bg" x1="44" y1="32" x2="212" y2="222" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151515"/>
+      <stop offset="1" stop-color="#0B0B0B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="56" y1="56" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4FF00"/>
+      <stop offset="1" stop-color="#B7E900"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="16" y="16" width="224" height="224" rx="48" fill="url(#bg)" stroke="#2A2A2A"/>
+  </g>
+
+  <g opacity="0.18">
+    <path d="M56 84H200" stroke="#F5F5F0" stroke-width="2"/>
+    <path d="M56 124H200" stroke="#F5F5F0" stroke-width="2"/>
+    <path d="M56 164H200" stroke="#F5F5F0" stroke-width="2"/>
+    <path d="M84 56V200" stroke="#F5F5F0" stroke-width="2"/>
+    <path d="M124 56V200" stroke="#F5F5F0" stroke-width="2"/>
+    <path d="M164 56V200" stroke="#F5F5F0" stroke-width="2"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M76 82C76 82 112 70 128 70C146 70 180 82 180 82" stroke="url(#accent)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M76 174C76 174 112 186 128 186C146 186 180 174 180 174" stroke="url(#accent)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M76 82C92 82 108 90 118 104C124 112 126 120 128 128C130 136 132 144 138 152C148 166 164 174 180 174" stroke="#F5F5F0" stroke-opacity="0.8" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <circle cx="128" cy="128" r="18" fill="#D4FF00"/>
+    <circle cx="128" cy="128" r="8" fill="#0A0A0A"/>
+  </g>
+</svg>
